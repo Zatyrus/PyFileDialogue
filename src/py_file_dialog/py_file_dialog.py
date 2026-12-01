@@ -2,14 +2,13 @@
 import os
 import tkinter as tk
 from tkinter import filedialog
-from typing import List, Tuple, Union
 
 __all__ = [
     "call_directory",
-    "call_subdirectories",
     "call_file",
     "call_multiple_files",
     "call_save_as_file",
+    "call_subdirectories",
 ]
 
 
@@ -32,7 +31,7 @@ def call_directory(title: str = "Please select a directory") -> str:
 
 def call_subdirectories(
     title: str = "Please select a directory to scan",
-) -> List[str]:
+) -> list[str]:
     """Open a file dialog to select a directory and return a list of all subdirectories within it.
 
     Args:
@@ -47,7 +46,7 @@ def call_subdirectories(
 
 def call_file(
     title: str = "Please select a file",
-    filetypes: List[Tuple[str, str]] = [("All files", "*")],
+    filetypes: list[tuple[str, str]] | None = None,
 ) -> str:
     """Open a file dialog to select a file.
 
@@ -58,6 +57,21 @@ def call_file(
     Returns:
         str: The path of the selected file.
     """
+    if filetypes is None:
+        filetypes = [
+            ("Text files", "*.txt"),
+            ("Json files", "*.json"),
+            ("CSV files", "*.csv"),
+            ("Npy files", "*.npy"),
+            ("Pkl files", "*.pkl"),
+            ("png files", "*.png"),
+            ("jpg files", "*.jpg"),
+            ("jpeg files", "*.jpeg"),
+            ("svg files", "*.svg"),
+            ("pdf files", "*.pdf"),
+            ("All files", "*"),
+        ]
+
     root = tk.Tk()
     root.withdraw()
     root.call("wm", "attributes", ".", "-topmost", True)
@@ -67,8 +81,8 @@ def call_file(
 
 def call_multiple_files(
     title: str = "Please select a number of files",
-    filetypes: List[Tuple[str, str]] = [("All files", "*")],
-) -> Union[Tuple[str, ...], str]:
+    filetypes: list[tuple[str, str]] | None = None,
+) -> tuple[str, ...] | str:
     """Open a file dialog to select multiple files.
 
     Args:
@@ -78,6 +92,21 @@ def call_multiple_files(
     Returns:
         Union[Tuple[str, ...], str]: A tuple of paths for the selected files, or a single path if only one file is selected.
     """
+    if filetypes is None:
+        filetypes = [
+            ("Text files", "*.txt"),
+            ("Json files", "*.json"),
+            ("CSV files", "*.csv"),
+            ("Npy files", "*.npy"),
+            ("Pkl files", "*.pkl"),
+            ("png files", "*.png"),
+            ("jpg files", "*.jpg"),
+            ("jpeg files", "*.jpeg"),
+            ("svg files", "*.svg"),
+            ("pdf files", "*.pdf"),
+            ("All files", "*"),
+        ]
+
     root = tk.Tk()
     root.withdraw()
     root.call("wm", "attributes", ".", "-topmost", True)
@@ -89,8 +118,8 @@ def call_save_as_file(
     defaultextension: str = "*",
     title: str = "Save as...",
     confirmoverwrite: bool = True,
-    filetypes: Union[List, None] = None,
-    initialfile: Union[str, None] = None,
+    filetypes: list | None = None,
+    initialfile: str | None = None,
 ) -> str:
     """Open a file dialog to select a file path for saving.
 
