@@ -1,6 +1,6 @@
 [project]
 name = "py-file-dialog"
-version = "0.0.5"
+version = "0.0.6"
 description = "A small collection of quality-of-life methods using Python tkinter to interface with the windows file explorer."
 readme = "README.md"
 authors = [
