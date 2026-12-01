@@ -1,4 +1,4 @@
-from PyFileDialogue.py_file_dialogue import (
+from py_file_dialog import (
     call_directory as call_directory,
     call_subdirectories as call_subdirectories,
     call_file as call_file,
