@@ -8,6 +8,7 @@ building a graphical interface yourself. It is useful for analysis scripts and
 small desktop utilities that would otherwise need hard-coded paths.
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
+[![PyPI](https://img.shields.io/pypi/v/py-file-dialog)](https://pypi.org/project/py-file-dialog/)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 [Installation](#installation) · [Tutorial](#tutorial) ·
