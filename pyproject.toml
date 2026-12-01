@@ -1,7 +1,7 @@
 [project]
 name = "py-file-dialog"
 version = "0.0.8"
-description = "A small collection of quality-of-life methods using Python tkinter to interface with the windows file explorer."
+description = "Simple Tkinter file and folder dialogs for Python scripts, with helpers for selecting inputs and choosing save paths."
 readme = "README.md"
 authors = [
     { name = "Bela Vogler", email = "bela.vogler@uni-jena.de" }
